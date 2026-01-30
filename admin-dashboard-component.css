@@ -1,0 +1,91 @@
+
+.stats {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 10px;
+}
+
+.stat {
+  padding: 25px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1),
+            0 3px 10px rgba(84, 14, 119, 1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.stat:hover{
+    transform: translateY(-2%);
+}
+.courses,.Users ,.enroll {
+    display: inline-flex;
+    margin-right: 20px;
+    cursor: pointer;
+}
+
+
+/* ICONS */
+.material-icons {
+  padding: 10px;
+  border-radius: 12px;
+  color: #333;
+}
+
+.material-icons.one {
+  background-color: #e0e7ff;
+}
+.material-icons.two {
+  background-color: #dcfce7;
+}
+.material-icons.three {
+  background-color: #f3e8ff;
+}
+.material-icons.four {
+  background-color: #fde7e7;
+}
+
+.nav-tab{
+    margin-top: 20px;
+    display: inline-flex;
+    border-radius: 10px;
+    background-color: white;
+    border: 1px solid rgba(0, 0, 0, 0.15); ;
+}
+/* ✅ RESPONSIVE BREAKPOINTS */
+
+/* Tablets */
+@media (max-width: 900px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .nav-container {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .buttons {
+    justify-content: center;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .title .heading {
+    font-size: 22px;
+  }
+
+  .buttons button {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+}
+

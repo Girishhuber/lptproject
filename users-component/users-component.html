@@ -1,0 +1,54 @@
+<div class="user-modal">
+  <div class="title">
+    <h2>User Management</h2>
+    <input type="search" placeholder="Search user..." />
+  </div>
+
+  <div class="user-view">
+    <table>
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Email</th>
+          <th>Enrolled</th>
+          <th>Completed</th>
+          <th>Joined On</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Sara Johnson</td>
+          <td>sara.j@gmail.com</td>
+          <td class="noofcourse">2 Courses</td>
+          <td class="completed">1 Completed</td>
+          <td>2025-01-10</td>
+          <td>
+            <button (click)="onShowModal()" class="assign-btn">Assign Course</button>
+          </td>
+        </tr>
+
+        <tr>
+          <td>John Doe</td>
+          <td>john@gmail.com</td>
+          <td>3 Courses</td>
+          <td>2 Completed</td>
+          <td>2025-01-15</td>
+          <td>
+            <button class="assign-btn">Assign Course</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="assign-course-modal" *ngIf="showModal">
+    <div class="assign-course">
+        <div class="title">
+            <h2>Select a Course to assign to User</h2>
+            <span (click)="onCloseModal()" class = "close-btn">x</span>
+        </div>
+    </div>
+</div>

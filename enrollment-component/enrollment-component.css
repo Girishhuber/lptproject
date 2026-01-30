@@ -1,0 +1,90 @@
+.enrollment-container {
+  padding: 25px;
+}
+
+/* Course Card */
+.course-card {
+  display: flex;
+  gap: 20px;
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.course-card img {
+  width: 120px;
+  height: 90px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.course-info h2 {
+  margin-bottom: 5px;
+}
+
+.stats {
+  margin-top: 8px;
+  display: flex;
+  gap: 15px;
+  font-size: 14px;
+  color: #555;
+}
+
+/* Users */
+.section-title {
+  margin: 25px 0 15px;
+}
+
+.user-card {
+  background: #f9fafc;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-info img {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+}
+
+/* Progress */
+.progress-wrapper {
+  width: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  background: #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(to right, #6a5cff, #8f3dff);
+}
+
+.status {
+  font-size: 13px;
+  color: #666;
+}
+
+.status.complete {
+  color: green;
+  font-weight: 600;
+}

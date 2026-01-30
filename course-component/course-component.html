@@ -1,0 +1,69 @@
+<div class="course-header">
+  <h2>Course Management</h2>
+  <button (click)="onShowModal()" class="add-btn">+ Add Course</button>
+</div>
+
+<!-- COURSE LIST -->
+<div class="course-grid" *ngIf="courses.length > 0">
+  <div class="course-card" *ngFor="let course of courses">
+    <img [src]="course.thumbnail || 'assets/course.png'" alt="Image Not Provided ..." />
+
+    <div class="course-body">
+      <h3>{{ course.course_title }}</h3>
+      <p>{{ course.course_description }}</p>
+
+      <div class="actions">
+        <button class="edit-btn" (click)="editCourse(course)">✏️ Edit</button>
+        <button class="delete-btn" (click)="deleteCourse(course.courseId)">🗑 Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="no-course" *ngIf="courses.length === 0">
+  <h2>No Courses Found 😔</h2>
+</div>
+
+<!-- MODAL -->
+<div class="modal-backdrop" *ngIf="showModal" (click)="onCloseModal()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>Create New Course</h3>
+      <span class="close" (click)="onCloseModal()">×</span>
+    </div>
+
+    <label>Course Title</label>
+    <input type="text" [(ngModel)]="newCourse.courseName" />
+
+    <label>Description</label>
+    <textarea rows="3" [(ngModel)]="newCourse.courseDescription"></textarea>
+
+    <label>Thumbnail URL</label>
+    <input type="text" [(ngModel)]="newCourse.thumbnail" />
+    <h3>Add Modules</h3>
+
+    <!-- Existing Modules -->
+    <div *ngFor="let m of modules; let i = index" class="module-card">
+      <div>
+        <strong>{{ m.module_title }}</strong>
+        <span>{{ m.module_html_url }}</span>
+      </div>
+      <button class="delete-btn" (click)="removeModule(i)">🗑</button>
+    </div>
+
+    <!-- Add Module Form -->
+    <div class="module-box">
+      <label>Module Title</label>
+      <input type="text" [(ngModel)]="newModule.module_title" />
+
+      <label>HTML Content</label>
+      <textarea [(ngModel)]="newModule.module_html_url"></textarea>
+
+      <button class="add-module-btn" (click)="addModule()">+ Add Module</button>
+    </div>
+
+    <button class="create-btn" [disabled]="isSaving" (click)="createCourse()">
+      {{ isSaving ? 'Saving...' : isEditMode ? 'Update Course' : 'Create Course' }}
+    </button>
+  </div>
+</div>

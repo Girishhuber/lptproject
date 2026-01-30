@@ -1,0 +1,58 @@
+<app-nav-bar-component></app-nav-bar-component>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+<div class="stats">
+  <div class="stat">
+    <div class="info">
+      <h3>Total Users</h3>
+      <p>3</p>
+    </div>
+    <i class="material-icons one">group</i>
+  </div>
+
+  <div class="stat">
+    <div class="info">
+      <h3>Total Courses</h3>
+      <p>2</p>
+    </div>
+    <i class="material-icons two">menu_book</i>
+  </div>
+
+  <div class="stat">
+    <div class="info">
+      <h3>Total Enrollments</h3>
+      <p>6</p>
+    </div>
+    <i class="material-icons three">how_to_reg</i>
+  </div>
+
+  <div class="stat">
+    <div class="info">
+      <h3>Completions</h3>
+      <p>3</p>
+    </div>
+    <i class="material-icons four">check_circle</i>
+  </div>
+</div>
+
+<div class="nav-tab">
+  <div class="courses" (click)="onCourse()">
+    <div>
+      <i class="material-icons ">menu_book</i>
+    </div>
+    <h4>Courses</h4>
+  </div>
+  <div class="Users" (click)="onUsers()">
+    <div>
+      <i class="material-icons ">group</i>
+    </div>
+    <h4>Users</h4>
+  </div>
+  <div class="enroll" (click)="onEnrollments()">
+    <div>
+      <i class="material-icons ">how_to_reg</i>
+    </div>
+    <h4>Enrollments</h4>
+  </div>
+</div>
+
+<router-outlet></router-outlet>
